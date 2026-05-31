@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: AcountBook
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    root: INFO
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ChangeMeToARandomStringAtLeast256BitsLongForProductionUse}
+    access-token-expiration-ms: 1800000      # 30 minutes
+    refresh-token-expiration-ms: 604800000   # 7 days
